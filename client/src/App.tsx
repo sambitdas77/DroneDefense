@@ -33,7 +33,7 @@ function Router() {
     
     // Mock user data based on email
     const mockUser = {
-      name: email.includes("chen") ? "Commander Sarah Chen" : "Operator John Smith",
+      name: email.includes("chen") ? "Commander Sarah Chen" : "Operator Ritish Ghosh",
       email: email,
       rank: email.includes("chen") ? "LT COL" : "CPT"
     };

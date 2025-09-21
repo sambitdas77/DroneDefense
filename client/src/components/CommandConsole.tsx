@@ -141,10 +141,10 @@ export default function CommandConsole({
                         data-testid={`button-${command.id}`}
                       >
                         <div className="flex items-center gap-3">
-                          <IconComponent className="w-5 h-5" />
-                          <div className="text-left">
+                          <IconComponent className="w-5 h-5 flex-shrink-0" />
+                          <div className="text-left min-w-0 flex-1">
                             <div className="font-semibold">{command.label}</div>
-                            <div className="text-xs opacity-80">{command.description}</div>
+                            <div className="text-xs opacity-80 whitespace-normal leading-tight">{command.description}</div>
                           </div>
                         </div>
                       </Button>
@@ -186,10 +186,10 @@ export default function CommandConsole({
                     data-testid={`button-${command.id}`}
                   >
                     <div className="flex items-center gap-3">
-                      <IconComponent className="w-5 h-5" />
-                      <div className="text-left">
+                      <IconComponent className="w-5 h-5 flex-shrink-0" />
+                      <div className="text-left min-w-0 flex-1">
                         <div className="font-semibold">{command.label}</div>
-                        <div className="text-xs opacity-80">{command.description}</div>
+                        <div className="text-xs opacity-80 whitespace-normal leading-tight">{command.description}</div>
                       </div>
                     </div>
                   </Button>
@@ -212,10 +212,10 @@ export default function CommandConsole({
                 data-testid="button-system-restart"
               >
                 <div className="flex items-center gap-3">
-                  <Power className="w-5 h-5" />
-                  <div className="text-left">
+                  <Power className="w-5 h-5 flex-shrink-0" />
+                  <div className="text-left min-w-0 flex-1">
                     <div className="font-semibold">SYSTEM RESTART</div>
-                    <div className="text-xs opacity-80">Restart command and control systems</div>
+                    <div className="text-xs opacity-80 whitespace-normal leading-tight">Restart command and control systems</div>
                   </div>
                 </div>
               </Button>

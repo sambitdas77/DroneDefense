@@ -178,22 +178,94 @@ export default function VisualizationPanel({
 
         {/* 3D Visualization Area */}
         <div 
-          className={`relative bg-black/20 rounded-lg overflow-hidden border-2 border-dashed border-muted/50 ${
-            showGrid ? 'bg-grid-pattern' : ''
-          }`} 
+          className={`relative bg-black/20 rounded-lg overflow-hidden border-2 border-dashed border-muted/50`} 
           style={{ height: '400px' }}
           data-testid="visualization-area"
         >
-          {/* Placeholder for 3D visualization */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center space-y-2">
-              <div className="w-16 h-16 mx-auto bg-primary/20 rounded-lg flex items-center justify-center">
-                <Grid3x3 className="w-8 h-8 text-primary/50" />
+          {/* Tactical Map Background */}
+          <div className="absolute inset-0 bg-gradient-to-br from-green-900/10 via-transparent to-blue-900/10">
+            {/* Grid Pattern */}
+            {showGrid && (
+              <div className="absolute inset-0">
+                <svg width="100%" height="100%" className="opacity-30">
+                  <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="hsl(var(--primary))" strokeWidth="0.5"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid)" />
+                </svg>
               </div>
-              <p className="text-muted-foreground text-sm">3D Tactical Visualization</p>
-              <p className="text-xs text-muted-foreground">
-                {show3D ? 'Three.js integration ready' : '2D Mode Active'}
-              </p>
+            )}
+
+            {/* Radar Sweep Animation */}
+            {isSimulationRunning && (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="relative w-64 h-64">
+                  <div className="absolute inset-0 rounded-full border-2 border-green-500/30"></div>
+                  <div className="absolute inset-4 rounded-full border border-green-500/20"></div>
+                  <div className="absolute inset-8 rounded-full border border-green-500/20"></div>
+                  <div className="absolute inset-12 rounded-full border border-green-500/20"></div>
+                  
+                  {/* Radar Sweep Line */}
+                  <div className="absolute top-1/2 left-1/2 w-32 h-0.5 bg-gradient-to-r from-green-500 to-transparent origin-left transform -translate-y-0.5 animate-spin opacity-60"></div>
+                </div>
+              </div>
+            )}
+
+            {/* Drone Markers */}
+            <div className="absolute top-20 left-16">
+              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse shadow-lg shadow-green-500/50"></div>
+              <div className="text-xs text-green-400 mt-1 font-mono">ALPHA-01</div>
+            </div>
+            
+            <div className="absolute top-32 right-24">
+              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse shadow-lg shadow-green-500/50"></div>
+              <div className="text-xs text-green-400 mt-1 font-mono">BRAVO-02</div>
+            </div>
+
+            <div className="absolute bottom-24 left-20">
+              <div className="w-3 h-3 bg-yellow-500 rounded-full animate-pulse shadow-lg shadow-yellow-500/50"></div>
+              <div className="text-xs text-yellow-400 mt-1 font-mono">CHARLIE-03</div>
+            </div>
+
+            {/* Threat Markers */}
+            <div className="absolute top-16 right-16">
+              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-lg shadow-red-500/50"></div>
+              <div className="text-xs text-red-400 mt-1 font-mono">THREAT-01</div>
+            </div>
+
+            <div className="absolute bottom-32 right-32">
+              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-lg shadow-red-500/50"></div>
+              <div className="text-xs text-red-400 mt-1 font-mono">THREAT-02</div>
+            </div>
+
+            {/* Protected Assets */}
+            <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2">
+              <div className="w-4 h-4 bg-blue-500 rounded-sm shadow-lg shadow-blue-500/50"></div>
+              <div className="text-xs text-blue-400 mt-1 font-mono">COMMAND</div>
+            </div>
+
+            <div className="absolute top-1/2 left-12 transform -translate-y-1/2">
+              <div className="w-4 h-4 bg-blue-500 rounded-sm shadow-lg shadow-blue-500/50"></div>
+              <div className="text-xs text-blue-400 mt-1 font-mono">ASSET-A</div>
+            </div>
+
+            {/* Engagement Lines */}
+            {isSimulationRunning && (
+              <>
+                <svg className="absolute inset-0 w-full h-full pointer-events-none">
+                  <line x1="64" y1="128" x2="320" y2="64" stroke="rgb(239 68 68)" strokeWidth="2" strokeDasharray="5,5" className="animate-pulse opacity-60" />
+                  <line x1="320" y1="96" x2="384" y2="64" stroke="rgb(34 197 94)" strokeWidth="2" className="opacity-80" />
+                </svg>
+              </>
+            )}
+
+            {/* Status Overlay */}
+            <div className="absolute top-4 left-4 text-xs font-mono text-primary bg-background/80 p-2 rounded backdrop-blur-sm">
+              <div className="text-green-400">SECTOR: ALPHA-7</div>
+              <div className="text-blue-400">RANGE: 5.2 KM</div>
+              <div className="text-yellow-400">ALT: 50-300M</div>
             </div>
           </div>
 
